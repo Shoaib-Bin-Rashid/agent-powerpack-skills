@@ -11,40 +11,46 @@ echo "=================================================="
 echo "    Agent Powerpack Skills - Universal Installer  "
 echo "=================================================="
 
+SKILLS=(teamform hard-review ctf-author ctf-verify karpathy apple-design)
+
 install_antigravity() {
     local target="$HOME_DIR/.gemini/skills"
     echo "[*] Installing to Antigravity CLI: $target"
     mkdir -p "$target"
-    cp -R "$SKILLS_DIR/teamform" "$target/"
-    cp -R "$SKILLS_DIR/hard-review" "$target/"
-    echo "    [✔] Successfully installed teamform and hard-review to Antigravity!"
+    for sk in "${SKILLS[@]}"; do
+        cp -R "$SKILLS_DIR/$sk" "$target/"
+    done
+    echo "    [✔] Successfully installed ${SKILLS[*]} to Antigravity!"
 }
 
 install_claude() {
     local target="$HOME_DIR/.claude/skills"
     echo "[*] Installing to Claude Code: $target"
     mkdir -p "$target"
-    cp -R "$SKILLS_DIR/teamform" "$target/"
-    cp -R "$SKILLS_DIR/hard-review" "$target/"
-    echo "    [✔] Successfully installed teamform and hard-review to Claude Code!"
+    for sk in "${SKILLS[@]}"; do
+        cp -R "$SKILLS_DIR/$sk" "$target/"
+    done
+    echo "    [✔] Successfully installed ${SKILLS[*]} to Claude Code!"
 }
 
 install_opencode() {
     local target="$HOME_DIR/.opencode/skills"
     echo "[*] Installing to OpenCode: $target"
     mkdir -p "$target"
-    cp -R "$SKILLS_DIR/teamform" "$target/"
-    cp -R "$SKILLS_DIR/hard-review" "$target/"
-    echo "    [✔] Successfully installed teamform and hard-review to OpenCode!"
+    for sk in "${SKILLS[@]}"; do
+        cp -R "$SKILLS_DIR/$sk" "$target/"
+    done
+    echo "    [✔] Successfully installed ${SKILLS[*]} to OpenCode!"
 }
 
 install_cursor() {
     local target="./.cursor/rules"
     echo "[*] Installing to Cursor / Windsurf in current workspace: $target"
     mkdir -p "$target"
-    cp "$SKILLS_DIR/teamform/SKILL.md" "$target/teamform.md"
-    cp "$SKILLS_DIR/hard-review/SKILL.md" "$target/hard-review.md"
-    echo "    [✔] Successfully installed teamform and hard-review rules to Cursor!"
+    for sk in "${SKILLS[@]}"; do
+        cp "$SKILLS_DIR/$sk/SKILL.md" "$target/$sk.md"
+    done
+    echo "    [✔] Successfully installed ${SKILLS[*]} rules to Cursor!"
 }
 
 auto_detect() {
@@ -118,4 +124,8 @@ echo "=================================================="
 echo " [✔] Installation Complete! Power up your agents: "
 echo "     /teamform     - Parallel Swarm Orchestration "
 echo "     /hard-review  - Deep Adversarial Review      "
+echo "     /ctf-author   - CTF Problem Setter           "
+echo "     /ctf-verify   - Blind Adversarial CTF Audit  "
+echo "     /karpathy     - Engineering Simplicity Rules "
+echo "     /apple-design - Fluid Motion & HIG Standards "
 echo "=================================================="

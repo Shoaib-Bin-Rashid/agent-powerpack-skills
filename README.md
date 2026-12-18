@@ -4,6 +4,7 @@
 
 **Universal Multi-Agent Orchestration & Adversarial Review Toolkit for AI Coding Agents**
 
+[![CI](https://github.com/Shoaib-Bin-Rashid/agent-powerpack-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Shoaib-Bin-Rashid/agent-powerpack-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Antigravity](https://img.shields.io/badge/Google-Antigravity_CLI-4285F4.svg)](https://antigravity.google)
 [![Claude Code](https://img.shields.io/badge/Anthropic-Claude_Code-D97706.svg)](https://claude.ai)
@@ -21,13 +22,25 @@
 
 Modern AI coding agents (Antigravity CLI, Claude Code, Cursor, OpenCode) are powerful individually, but they stumble when handling complex, full-stack tasks or catching subtle architectural regressions.
 
-**Agent Powerpack Skills** provides two flagship, production-grade skills that transform single-threaded agents into a cohesive engineering workforce:
+**Agent Powerpack Skills** provides six focused, verification-backed skills that transform single-threaded agents into a cohesive engineering workforce:
 
 1. **`/teamform` — Parallel Swarm Orchestrator**:
    Analyzes task complexity, spawns 2-3 specialized subagents with strict write isolation (e.g. Frontend/UI, Backend/DB, Tests/Research), integrates changes centrally, and conducts an EGM final loophole check before delivery.
 
 2. **`/hard-review` — Deep Adversarial Review Engine**:
    A strictly read-only audit engine combining a 5-stage EGM review protocol, fresh-context specialized review personas (Security & RLS, Concurrency & QA, 100% Traceability), read-only Git baseline comparison, and structured finding matrices.
+
+3. **`karpathy` — Engineering Discipline & Anti-Bloat Guidelines**:
+   Behavioral guardrails derived from Andrej Karpathy to prevent common LLM coding traps: Think before coding, Simplicity first (YAGNI / minimal code), Surgical changes without drive-by rewrites, and Goal-driven verification.
+
+4. **`apple-design` — Apple Fluid Motion & Interface Standards**:
+   Emil Kowalski's translation of Apple's Human Interface Guidelines and WWDC fluid-motion physics for the web (critically damped springs, respond on press, 1:1 gesture tracking, and translucent depth).
+
+5. **`/ctf-author` — CTF Problem Setter & Challenge Engineering**:
+   Structured workflow for designing reproducible, anti-LLM-trivial security challenges with clean deployment specs and validation scripts.
+
+6. **`/ctf-verify` — Blind Adversarial CTF Verification**:
+   Independent exploitability, flag-integrity, and solvability verification checklist before competition deployment.
 
 ---
 
@@ -147,19 +160,14 @@ flowchart TD
 
 ## ⚡ Installation
 
-### 1-Line Universal Installer (Recommended)
-Automatically detects your installed agent environments and links the skills:
+Clone the repository and run the universal installer for your target agent:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/shoaib/agent-powerpack-skills/main/install.sh | bash
-```
-
-### Manual Installation
-Clone the repository and run the installer for your target agent:
-
-```bash
-git clone https://github.com/shoaib/agent-powerpack-skills.git
+git clone https://github.com/Shoaib-Bin-Rashid/agent-powerpack-skills.git
 cd agent-powerpack-skills
+
+# Auto-detect installed agent environments
+./install.sh
 
 # Install to Google Antigravity
 ./install.sh --antigravity
@@ -167,12 +175,25 @@ cd agent-powerpack-skills
 # Install to Claude Code
 ./install.sh --claude
 
+# Install to OpenCode
+./install.sh --opencode
+
 # Install to Cursor / Windsurf
 ./install.sh --cursor
 
 # Install to all supported environments
 ./install.sh --all
 ```
+
+### Verification & Testing
+
+Run the sandboxed installer and skill-frontmatter test suite locally:
+
+```bash
+bash tests/test_installer.sh
+```
+
+See [CHANGELOG.md](CHANGELOG.md), [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), and [CONTRIBUTING.md](CONTRIBUTING.md) for release notes, operational constraints, and contribution standards.
 
 ---
 

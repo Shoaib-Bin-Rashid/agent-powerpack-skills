@@ -1,0 +1,15 @@
+name: Agent Powerpack Skills CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-installer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run sandboxed installer & skill-frontmatter test suite
+        run: bash tests/test_installer.sh
